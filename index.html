@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographie : TchadPay - Levier Contre la Corruption</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .flow-arrow {
+            font-size: 2rem;
+            line-height: 1;
+            color: #00A6FB;
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #00A6FB;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <header class="bg-white shadow-md p-6 text-center">
+        <h1 class="text-4xl md:text-5xl font-black text-gray-900">TchadPay</h1>
+        <p class="text-xl text-[#00A6FB] font-bold mt-2">De la Transparence Fiscale à la Transformation Sociale</p>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="problem" class="my-12">
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-8 text-center">
+                <h2 class="text-3xl font-bold mb-4">Le Cercle Vicieux de la Perte de Revenus</h2>
+                <p class="max-w-3xl mx-auto mb-8 text-gray-600">Le système traditionnel de collecte des taxes est miné par une double défaillance : la corruption des agents et la fraude des commerçants. Chaque franc perdu est un franc qui manque pour le développement du pays.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="text-center">
+                        <p class="text-7xl md:text-8xl font-black text-[#DC493A]">40%</p>
+                        <p class="text-xl font-bold text-gray-700">Estimation des revenus fiscaux perdus annuellement</p>
+                    </div>
+                    <div class="chart-container h-64 md:h-80">
+                        <canvas id="corruptionDonutChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="solution" class="my-12">
+             <h2 class="text-3xl font-bold mb-6 text-center">La Révolution TchadPay : Une Solution Intégrale</h2>
+             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                 <div class="bg-white rounded-lg shadow-lg p-8 flex flex-col items-center text-center">
+                     <div class="text-5xl mb-4">📍</div>
+                     <h3 class="text-2xl font-bold mb-2">Identifiant Unique par Commerce (IUC)</h3>
+                     <p class="text-gray-600">Chaque boutique reçoit un identifiant unique lié à ses coordonnées GPS et à une photo. Ce système met fin aux boutiques non déclarées et aux enregistrements multiples frauduleux, assurant que chaque commerce contribue équitablement.</p>
+                 </div>
+                 <div class="bg-white rounded-lg shadow-lg p-8 flex flex-col items-center text-center">
+                     <div class="text-5xl mb-4">✅</div>
+                     <h3 class="text-2xl font-bold mb-2">Validation Numérique Obligatoire</h3>
+                     <p class="text-gray-600">Aucune transaction n'est finale sans être enregistrée dans l'application. Chaque paiement génère une trace numérique immuable et horodatée, accessible par tous, rendant le détournement de fonds impossible.</p>
+                 </div>
+             </div>
+        </section>
+
+        <section id="how-it-works" class="my-12">
+            <h2 class="text-3xl font-bold mb-6 text-center">Comment Ça Marche ? Trois Canaux, Une Seule Trace</h2>
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="flex flex-col items-center">
+                        <h3 class="text-xl font-bold mb-4 text-[#00A6FB]">1. Paiement Digital</h3>
+                        <div class="w-24 h-24 bg-blue-100 rounded-full flex items-center justify-center text-4xl mb-4">📱</div>
+                        <p class="font-semibold">Le commerçant paie via Airtel Money, Stripe, etc.</p>
+                        <div class="flow-arrow my-4">⬇</div>
+                        <p class="bg-green-100 text-green-800 p-2 rounded-lg">Transaction directe et automatique. Risque de fraude : ZÉRO.</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <h3 class="text-xl font-bold mb-4 text-[#00A6FB]">2. Paiement en Espèces</h3>
+                        <div class="w-24 h-24 bg-yellow-100 rounded-full flex items-center justify-center text-4xl mb-4">💵</div>
+                        <p class="font-semibold">Le commerçant paie le contrôleur.</p>
+                        <div class="flow-arrow my-4">⬇</div>
+                        <p class="font-semibold">Le contrôleur valide IMMÉDIATEMENT le paiement dans l'app.</p>
+                         <div class="flow-arrow my-4">⬇</div>
+                        <p class="bg-green-100 text-green-800 p-2 rounded-lg">Le commerçant reçoit un reçu numérique (SMS/Email) instantané.</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <h3 class="text-xl font-bold mb-4 text-[#00A6FB]">3. Paiement en Banque</h3>
+                        <div class="w-24 h-24 bg-red-100 rounded-full flex items-center justify-center text-4xl mb-4">🏦</div>
+                        <p class="font-semibold">Le commerçant dépose l'argent sur le compte de la mairie.</p>
+                        <div class="flow-arrow my-4">⬇</div>
+                        <p class="font-semibold">Il présente le bordereau au contrôleur.</p>
+                         <div class="flow-arrow my-4">⬇</div>
+                        <p class="bg-green-100 text-green-800 p-2 rounded-lg">Le contrôleur valide le bordereau dans l'app. L'agent ne touche jamais l'argent.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="transformation" class="my-12">
+            <h2 class="text-3xl font-bold mb-6 text-center">La Transformation : Avant et Après TchadPay</h2>
+            <div class="overflow-x-auto bg-white rounded-lg shadow-lg p-4">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="border-b-2 border-gray-200">
+                            <th class="p-4 text-xl font-bold text-[#DC493A]">Vulnérabilité (Système Traditionnel)</th>
+                            <th class="p-4 text-xl font-bold text-green-600">Solution (TchadPay)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b border-gray-200">
+                            <td class="p-4">Opacité des flux financiers</td>
+                            <td class="p-4">Centralisation et traçabilité totale en temps réel.</td>
+                        </tr>
+                        <tr class="border-b border-gray-200">
+                            <td class="p-4">Détournement d'espèces par les agents</td>
+                            <td class="p-4">Validation numérique obligatoire, élimination de la manipulation d'argent.</td>
+                        </tr>
+                        <tr class="border-b border-gray-200">
+                            <td class="p-4">Fraude (boutiques non déclarées, multi-enregistrements)</td>
+                            <td class="p-4">Identifiant Unique par Commerce (IUC) avec géolocalisation.</td>
+                        </tr>
+                        <tr class="border-b border-gray-200">
+                            <td class="p-4">Falsification ou "perte" des registres papier</td>
+                            <td class="p-4">Historique numérique immuable, sécurisé et accessible à tous.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4">Extorsion et absence de preuve pour le payeur</td>
+                            <td class="p-4">Multiples preuves de paiement (notification, historique, bordereau).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="impact" class="my-12">
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                <h2 class="text-3xl font-bold mb-4 text-center">L'Impact Multiplié : Chaque Franc Compte</h2>
+                <p class="max-w-3xl mx-auto mb-8 text-gray-600 text-center">En garantissant que les revenus arrivent dans les caisses de l'État, TchadPay devient un moteur de développement. Les fonds récupérés sont directement investis dans des projets qui améliorent la vie des citoyens.</p>
+                <div class="chart-container h-96 md:h-[500px]">
+                    <canvas id="impactBarChart"></canvas>
+                </div>
+            </div>
+        </section>
+        
+        <section id="gemini-simulator" class="my-12">
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                <h2 class="text-3xl font-bold mb-2 text-center">Simulateur d'Impact et Communication ✨</h2>
+                <p class="max-w-3xl mx-auto mb-6 text-gray-600 text-center">Entrez un montant de fonds récupérés pour voir comment l'IA peut aider à planifier des actions concrètes et à communiquer efficacement avec les citoyens.</p>
+                <div class="max-w-xl mx-auto flex flex-col sm:flex-row gap-4">
+                    <input type="number" id="amount-input" placeholder="Ex: 50000000" class="flex-grow p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#00A6FB] focus:outline-none" />
+                    <button id="generate-plan-btn" class="bg-[#00A6FB] text-white font-bold py-3 px-6 rounded-lg hover:bg-blue-600 transition-colors duration-300">
+                        Générer un Plan d'Action
+                    </button>
+                </div>
+                <div id="loader" class="loader hidden"></div>
+                <div id="gemini-results" class="mt-8 hidden"></div>
+                 <div id="error-message" class="mt-4 text-center text-red-600 hidden"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-900 text-white p-6 text-center mt-12">
+        <p class="font-bold text-2xl">Une Nouvelle Ère de Gouvernance</p>
+        <p>TchadPay, c'est plus qu'une application. C'est un instrument pour bâtir une société plus juste et prospère.</p>
+    </footer>
+
+    <script>
+        function wrapText(text, maxLength) {
+            if (text.length <= maxLength) {
+                return text;
+            }
+            const words = text.split(' ');
+            let lines = [];
+            let currentLine = '';
+            words.forEach(word => {
+                if ((currentLine + word).length > maxLength) {
+                    lines.push(currentLine.trim());
+                    currentLine = '';
+                }
+                currentLine += word + ' ';
+            });
+            lines.push(currentLine.trim());
+            return lines;
+        }
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+        
+        const sharedTooltipOptions = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    }
+                }
+            }
+        };
+
+        const corruptionDonutCtx = document.getElementById('corruptionDonutChart').getContext('2d');
+        new Chart(corruptionDonutCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Revenus Perdus (Corruption/Fraude)', 'Revenus Collectés'],
+                datasets: [{
+                    data: [40, 60],
+                    backgroundColor: ['#DC493A', '#00A6FB'],
+                    borderColor: '#FFFFFF',
+                    borderWidth: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    },
+                    tooltip: sharedTooltipOptions.plugins.tooltip
+                }
+            }
+        });
+
+        const impactBarCtx = document.getElementById('impactBarChart').getContext('2d');
+        const rawLabels = [
+            "Lutte contre les inondations et l'insalubrité",
+            "Création d'emplois locaux via les chantiers publics",
+            "Amélioration de la santé publique et prévention",
+            "Campagnes de sensibilisation et éducation civique"
+        ];
+        
+        const processedLabels = rawLabels.map(label => wrapText(label, 16));
+
+        new Chart(impactBarCtx, {
+            type: 'bar',
+            data: {
+                labels: processedLabels,
+                datasets: [{
+                    label: 'Allocation des fonds récupérés (en %)',
+                    data: [35, 30, 25, 10],
+                    backgroundColor: ['#00A6FB', '#FECD1A', '#DC493A', '#232222'],
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        max: 40
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: sharedTooltipOptions.plugins.tooltip
+                }
+            }
+        });
+
+        const generatePlanBtn = document.getElementById('generate-plan-btn');
+        const amountInput = document.getElementById('amount-input');
+        const geminiResultsContainer = document.getElementById('gemini-results');
+        const loader = document.getElementById('loader');
+        const errorMessage = document.getElementById('error-message');
+
+        generatePlanBtn.addEventListener('click', async () => {
+            const amount = amountInput.value;
+            if (!amount || amount <= 0) {
+                errorMessage.textContent = "Veuillez entrer un montant valide.";
+                errorMessage.classList.remove('hidden');
+                return;
+            }
+
+            loader.classList.remove('hidden');
+            geminiResultsContainer.classList.add('hidden');
+            errorMessage.classList.add('hidden');
+
+            const prompt = `En tant qu'expert en développement urbain et communication pour une mairie tchadienne, génère un plan d'action détaillé pour l'utilisation de ${amount} francs CFA récupérés grâce à la lutte anti-corruption. L'argent doit être alloué à des projets concrets pour résoudre les problèmes d'inondation, d'insalubrité et de chômage. Fournis également des exemples de messages pour communiquer sur ces actions. Réponds uniquement avec un objet JSON valide respectant le schéma fourni.`;
+
+            const schema = {
+                type: "OBJECT",
+                properties: {
+                    plan_titre: { type: "STRING" },
+                    projets: {
+                        type: "ARRAY",
+                        items: {
+                            type: "OBJECT",
+                            properties: {
+                                titre: { type: "STRING" },
+                                description: { type: "STRING" },
+                                impact: { type: "STRING" }
+                            },
+                            required: ["titre", "description", "impact"]
+                        }
+                    },
+                    communication: {
+                        type: "OBJECT",
+                        properties: {
+                            sms_alerte: { type: "STRING" },
+                            annonce_radio: { type: "STRING" },
+                            post_social: { type: "STRING" }
+                        },
+                        required: ["sms_alerte", "annonce_radio", "post_social"]
+                    }
+                },
+                required: ["plan_titre", "projets", "communication"]
+            };
+
+            try {
+                const resultText = await callGeminiWithExponentialBackoff(prompt, schema);
+                const result = JSON.parse(resultText);
+                displayResults(result);
+            } catch (error) {
+                console.error('Error calling Gemini API:', error);
+                errorMessage.textContent = "Une erreur est survenue lors de la génération du plan. Veuillez réessayer.";
+                errorMessage.classList.remove('hidden');
+            } finally {
+                loader.classList.add('hidden');
+            }
+        });
+
+        async function callGeminiWithExponentialBackoff(prompt, schema, maxRetries = 5) {
+            let chatHistory = [{ role: "user", parts: [{ text: prompt }] }];
+            const payload = {
+              contents: chatHistory,
+              generationConfig: {
+                  responseMimeType: "application/json",
+                  responseSchema: schema
+              }
+            };
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+            
+            let delay = 1000;
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    if (result.candidates && result.candidates.length > 0 &&
+                        result.candidates[0].content && result.candidates[0].content.parts &&
+                        result.candidates[0].content.parts.length > 0) {
+                        return result.candidates[0].content.parts[0].text;
+                    } else {
+                        throw new Error('Invalid response structure from Gemini API');
+                    }
+                } catch (error) {
+                    if (i === maxRetries - 1) throw error;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        function displayResults(data) {
+            let html = `<h3 class="text-2xl font-bold mb-4 text-center">${data.plan_titre}</h3>`;
+
+            html += `<div class="grid grid-cols-1 md:grid-cols-2 gap-6">`;
+
+            html += `<div><h4 class="text-xl font-bold mb-3 text-[#00A6FB]">Projets Proposés</h4><div class="space-y-4">`;
+            data.projets.forEach(projet => {
+                html += `<div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                            <h5 class="font-bold text-lg">${projet.titre}</h5>
+                            <p class="text-sm text-gray-600 mb-1">${projet.description}</p>
+                            <p class="text-sm font-semibold text-green-600">Impact : ${projet.impact}</p>
+                         </div>`;
+            });
+            html += `</div></div>`;
+
+            html += `<div><h4 class="text-xl font-bold mb-3 text-[#00A6FB]">Outils de Communication</h4><div class="space-y-4">`;
+            html += `<div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <h5 class="font-bold text-lg">📢 Annonce Radio</h5>
+                        <p class="text-sm text-gray-600 italic">"${data.communication.annonce_radio}"</p>
+                     </div>`;
+            html += `<div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <h5 class="font-bold text-lg">📱 Alerte SMS</h5>
+                        <p class="text-sm text-gray-600 italic">"${data.communication.sms_alerte}"</p>
+                     </div>`;
+            html += `<div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <h5 class="font-bold text-lg">🌐 Post Réseaux Sociaux</h5>
+                        <p class="text-sm text-gray-600 italic">"${data.communication.post_social}"</p>
+                     </div>`;
+            html += `</div></div>`;
+
+            html += `</div>`;
+
+            geminiResultsContainer.innerHTML = html;
+            geminiResultsContainer.classList.remove('hidden');
+        }
+
+    </script>
+</body>
+</html>
